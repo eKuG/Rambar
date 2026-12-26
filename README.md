@@ -5,6 +5,12 @@ what's left, and why** — at a glance, without opening Activity Monitor.
 
 ![no Dock icon, no Electron](https://img.shields.io/badge/native-Swift%20%2B%20AppKit-green)
 
+## Screenshot
+
+<img src="docs/rambar.png" width="372" alt="RamBar showing memory usage in the macOS menu bar and a popover with memory breakdown, usage trend, and top processes">
+
+RamBar’s menu-bar gauge and detail popover with sample memory readings.
+
 ## What it does
 
 - **Menu-bar item**: a mini capsule progress bar + percentage, tinted by the kernel's
