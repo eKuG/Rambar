@@ -1,0 +1,7 @@
+# SwiftPM state and generated build products
+/.build/
+/.swiftpm/
+/build/
+
+# Local macOS metadata
+.DS_Store
