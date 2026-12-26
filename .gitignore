@@ -5,3 +5,6 @@
 
 # Local macOS metadata
 .DS_Store
+
+# Local tool settings
+.claude/

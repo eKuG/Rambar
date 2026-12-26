@@ -15,7 +15,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
+      # The same build the release workflow ships: universal app, .zip and .dmg.
       - name: Build and verify the app bundle
-        run: ./build.sh
+        run: ./build.sh --dist
       - name: Probe memory sampling
         run: build/RamBar.app/Contents/MacOS/RamBar --probe

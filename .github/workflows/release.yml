@@ -1,0 +1,38 @@
+name: release
+
+# Pushing a tag such as v1.2 builds the universal app and attaches the .dmg and
+# .zip to the GitHub release of that tag. A release already created by hand for
+# the tag is kept, and only its files are added or replaced.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches VERSION in build.sh
+        run: |
+          version="$(sed -n 's/^VERSION=//p' build.sh)"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag $TAG does not match VERSION=$version in build.sh"
+            exit 1
+          fi
+      - name: Build the .dmg and .zip
+        run: ./build.sh --dist
+      - name: Probe memory sampling
+        run: build/RamBar.app/Contents/MacOS/RamBar --probe
+      - name: Publish the release
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 ||
+            gh release create "$TAG" --verify-tag --title "RamBar ${TAG#v}" \
+              --notes-file .github/release-notes.md --generate-notes
+          gh release upload "$TAG" build/RamBar-*-universal.dmg build/RamBar-*-universal.zip --clobber

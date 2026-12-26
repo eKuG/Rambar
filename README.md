@@ -5,6 +5,15 @@ what's left, and why** — at a glance, without opening Activity Monitor.
 
 ![no Dock icon, no Electron](https://img.shields.io/badge/native-Swift%20%2B%20AppKit-green)
 
+## Download
+
+**[Download the latest release](https://github.com/eKuG/Rambar/releases/latest)**:
+take the `.dmg`, open it and drag RamBar onto Applications. macOS blocks the
+first launch because the app is not notarized;
+[how to allow it](#first-launch-gatekeeper).
+
+Works on macOS 13 or later, on Apple silicon and Intel.
+
 ## Screenshot
 
 <img src="docs/rambar.png" width="372" alt="RamBar showing memory usage in the macOS menu bar and a popover with memory breakdown, usage trend, and top processes">
@@ -51,12 +60,12 @@ RamBar’s menu-bar gauge and detail popover with sample memory readings.
 one universal binary, bundles, ad-hoc-signs, and zips the finished `.app`:
 
 ```
-build/RamBar-1.2-universal.zip   (~200 KB)
-build/RamBar-1.2-universal.dmg   (~400 KB, drag-install disk image)
+build/RamBar-1.2-universal.zip   (~1.1 MB)
+build/RamBar-1.2-universal.dmg   (~1.4 MB, drag-install disk image)
 ```
 
-To share it: attach the zip **or** dmg to a **GitHub Release** (or any download
-link). Two ways for the recipient to install, neither involving a compiler:
+Both files are on the [releases page](https://github.com/eKuG/Rambar/releases).
+Two ways to install, neither involving a compiler:
 
 **From the .dmg (recommended — nicest experience):**
 1. Download `RamBar-1.2-universal.dmg`, double-click it — a window opens
@@ -73,7 +82,9 @@ the menu bar, not a window or Dock icon. To remove it later: quit via the popove
 ⏻ button or right-click menu, then drag `RamBar.app` from Applications to Trash —
 nothing else is left behind.
 
-**First launch (Gatekeeper):** the app is ad-hoc signed but not notarized
+### First launch (Gatekeeper)
+
+The app is ad-hoc signed but not notarized
 (notarization requires a paid Apple Developer account), so macOS quarantines
 downloads from browsers.
 
@@ -86,6 +97,16 @@ downloads from browsers.
 - **Any version, Terminal route:** `xattr -dr com.apple.quarantine /Applications/RamBar.app`
 
 Subsequent launches are normal.
+
+### Publishing a release
+
+1. Set `VERSION` in `build.sh`, add a changelog entry below, commit and push.
+2. Push a matching tag: `git tag v1.3 && git push origin v1.3`.
+
+The [release workflow](.github/workflows/release.yml) then builds the app and
+attaches the `.dmg` and `.zip` to the release. It fails if the tag and `VERSION`
+differ. To upload files by hand instead, edit the release on GitHub, or run
+`gh release upload v1.3 <file>`.
 
 ## Install permanently
 
@@ -193,3 +214,7 @@ silently swallowed every right-click. The current view hooks all three entry poi
 - [ ] Notification when pressure hits critical, with top offender name
 - [ ] Per-app memory rollup (group Chrome/Electron helpers by app)
 - [ ] Configurable sample interval & menu-bar width
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
